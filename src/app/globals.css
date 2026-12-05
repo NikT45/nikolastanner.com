@@ -15,7 +15,7 @@
   --color-bg-subtle: #ede5e0;
   --color-text: #060C10;
   --color-text-mid: #0D1921;
-  --color-text-dim: #83AEC5;
+  --color-text-dim: #4c748b;
   --color-accent: #195C84;
   --color-accent-deep: #195C84;
   /* rule = structural section boundary. underline = interactive text.
@@ -26,6 +26,10 @@
   --color-underline: rgba(25, 92, 132, 0.28);
   /* keyword pill behind inline icons in the bio */
   --color-pill: rgba(25, 92, 132, 0.1);
+  /* hairline: a 1px edge drawn inside images and video frames, just
+     enough to separate a light picture from a light page (or a bright one
+     from a dark page) without reading as a border */
+  --color-hairline: rgba(6, 12, 16, 0.08);
   --font-sans: var(--font-figtree), "Figtree", sans-serif;
   /* strong ease-out for entrances and exits */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -113,6 +117,7 @@
   --color-rule: rgba(255, 255, 255, 0.1);
   --color-underline: rgba(127, 190, 227, 0.28);
   --color-pill: rgba(127, 190, 227, 0.12);
+  --color-hairline: rgba(255, 255, 255, 0.1);
   /* "blue flame" variant D: the accent as the core, rising from a pale
      lit base at the page edge into the dark background. */
   --dia-0: #eef7fb;
@@ -151,7 +156,7 @@
 @property --color-text-dim {
   syntax: "<color>";
   inherits: true;
-  initial-value: #83AEC5;
+  initial-value: #4c748b;
 }
 @property --color-accent {
   syntax: "<color>";
@@ -177,6 +182,11 @@
   syntax: "<color>";
   inherits: true;
   initial-value: rgba(25, 92, 132, 0.1);
+}
+@property --color-hairline {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: rgba(6, 12, 16, 0.08);
 }
 @property --dia-0 {
   syntax: "<color>";
@@ -260,6 +270,7 @@
     --color-rule 300ms ease-in-out,
     --color-underline 300ms ease-in-out,
     --color-pill 300ms ease-in-out,
+    --color-hairline 300ms ease-in-out,
     --dia-0 300ms ease-in-out,
     --dia-1 300ms ease-in-out,
     --dia-2 300ms ease-in-out,
@@ -302,11 +313,6 @@
 
 html {
   scroll-behavior: smooth;
-  overscroll-behavior: none;
-}
-
-body {
-  overscroll-behavior: none;
 }
 
 ::selection {
@@ -319,3 +325,94 @@ body {
   color: var(--color-accent-deep);
 }
 
+
+/* Project captions: the site name hides beside the project name and is
+   wiped in from left to right while the tile is hovered, as if pulled out
+   of the name. Touch has no hover, so there it simply sits beside the
+   name. */
+@media (hover: hover) {
+  .cap-link {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+    translate: -0.4em 0;
+    transition:
+      clip-path 380ms var(--ease-out),
+      opacity 240ms var(--ease-out),
+      translate 380ms var(--ease-out);
+  }
+  .group:is(:hover, :focus-within) .cap-link {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cap-link {
+    transition: opacity 150ms linear;
+    clip-path: none;
+    translate: none;
+  }
+}
+
+/* The sidebar carries its own theme switch in the work heading row on
+   desktop; the fixed one would sit over the demos' top-right corner. */
+@media (min-width: 1024px) {
+  :root:has(.sidebar-page) .theme-toggle-fixed {
+    display: none;
+  }
+}
+
+/* Sidebar (Sidebar.tsx, HEAD_GAP): the tagline starts 1rem below the name
+   and is cut to its cap height, so its letters rather than its line box
+   sit level with the top of the first demos. */
+@media (min-width: 1024px) {
+  .bio-tagline {
+    text-box: trim-start cap alphabetic;
+    margin-top: 1rem;
+  }
+}
+
+/* Demo hover/focus spotlight and elevation */
+.demo-tile {
+  transition: opacity 240ms var(--ease-out);
+}
+
+.demo-tile:focus-visible {
+  outline: 2px solid var(--color-accent);
+}
+
+.demo-tile .demo-frame {
+  transition:
+    transform 260ms var(--ease-out),
+    box-shadow 260ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .demo-grid:has(.demo-tile:hover, .demo-tile:focus-visible)
+    .demo-tile:not(:hover):not(:focus-visible) {
+    opacity: 0.56;
+  }
+
+  .demo-tile:is(:hover, :focus-visible) .demo-frame {
+    transform: translateY(-2px) scale(1.012);
+    box-shadow: 0 14px 32px -12px rgba(6, 12, 16, 0.22);
+  }
+
+  :root[data-theme="dark"] .demo-tile:is(:hover, :focus-visible) .demo-frame {
+    box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-tile .demo-frame {
+    transition: box-shadow 200ms ease;
+    transform: none !important;
+  }
+}
+
+.contact-link:focus-visible,
+.story-back:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 3px;
+}

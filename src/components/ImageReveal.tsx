@@ -34,12 +34,18 @@ export default function ImageReveal({
   const id = useId();
 
   useEffect(() => {
-    if (!pinned) return;
+    if (!open) return;
     const onDown = (e: PointerEvent) => {
-      if (!root.current?.contains(e.target as Node)) setPinned(false);
+      if (!root.current?.contains(e.target as Node)) {
+        setPinned(false);
+        setHovered(false);
+      }
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setPinned(false);
+      if (e.key === "Escape") {
+        setPinned(false);
+        setHovered(false);
+      }
     };
     document.addEventListener("pointerdown", onDown);
     document.addEventListener("keydown", onKey);
@@ -47,7 +53,7 @@ export default function ImageReveal({
       document.removeEventListener("pointerdown", onDown);
       document.removeEventListener("keydown", onKey);
     };
-  }, [pinned]);
+  }, [open]);
 
   return (
     <span

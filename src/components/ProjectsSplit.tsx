@@ -10,6 +10,7 @@ import {
   type CSSProperties,
   type RefObject,
 } from "react";
+import DemoVideo from "./DemoVideo";
 import ProjectCursor, { type CursorKind } from "./ProjectCursor";
 
 export interface SplitProject {
@@ -336,7 +337,7 @@ function StackView({
                 <DemoVideo project={p} play={!pinned || i === active} />
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 rounded-[20px] bg-bg [opacity:calc(var(--covered,0)_*_0.5)]"
+                  className="demo-frame pointer-events-none absolute inset-0 rounded-[20px] bg-bg [opacity:calc(var(--covered,0)_*_0.5)]"
                 />
               </div>
             </a>
@@ -465,58 +466,6 @@ function ViewToggle({
           switch view
         </span>
       </span>
-    </div>
-  );
-}
-
-/* Plays only while on screen so the looping videos don't compete for
-   decode time, and stays on its poster when the visitor prefers reduced
-   motion. `play` holds it paused even on screen: the stack uses it for
-   every demo but the one on top, since the observer still counts a
-   covered demo as visible. */
-function DemoVideo({
-  project,
-  play = true,
-}: {
-  project: SplitProject;
-  play?: boolean;
-}) {
-  const ref = useRef<HTMLVideoElement>(null);
-  const [onScreen, setOnScreen] = useState(false);
-
-  useEffect(() => {
-    const video = ref.current;
-    if (!video) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => setOnScreen(entry.isIntersecting),
-      { threshold: 0.4 },
-    );
-    observer.observe(video);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const video = ref.current;
-    if (!video) return;
-    if (onScreen && play) video.play().catch(() => {});
-    else video.pause();
-  }, [onScreen, play]);
-
-  return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-[20px] bg-bg-subtle">
-      <video
-        ref={ref}
-        src={project.video}
-        poster={project.poster}
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-label={`${project.name} demo`}
-        className="h-full w-full object-cover"
-      />
     </div>
   );
 }
