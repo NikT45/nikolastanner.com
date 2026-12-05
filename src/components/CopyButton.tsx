@@ -76,29 +76,34 @@ export default function CopyButton({
   };
 
   return (
-    <button
-      type="button"
-      onClick={copy}
-      aria-label={copied ? "copied" : label}
-      title={copied ? "copied" : label}
-      className={`inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors duration-200 focus-visible:outline-none ${className}`}
-    >
-      <svg
-        width="14"
-        height="14"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
+    <>
+      <button
+        type="button"
+        onClick={copy}
+        aria-label={copied ? "copied" : label}
+        title={copied ? "copied" : label}
+        className={`relative inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-md transition-[color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.92] after:absolute after:-inset-2 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${className}`}
       >
-        {/* the copy icon as drawn before any click (and without JS); the
-            first click's draw() takes over these attributes */}
-        <rect ref={front} {...RESTING.front} />
-        <path ref={back} d={RESTING.back} />
-      </svg>
-    </button>
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          {/* the copy icon as drawn before any click (and without JS); the
+              first click's draw() takes over these attributes */}
+          <rect ref={front} {...RESTING.front} />
+          <path ref={back} d={RESTING.back} />
+        </svg>
+      </button>
+      <span role="status" aria-live="polite" className="sr-only">
+        {copied ? "email copied to clipboard" : ""}
+      </span>
+    </>
   );
 }

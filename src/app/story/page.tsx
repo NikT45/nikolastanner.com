@@ -19,7 +19,7 @@ export default function Story() {
       <main className="relative z-10 flex w-full max-w-[640px] flex-col gap-10 pb-32 pt-16 sm:pt-24">
         <Link
           href="/"
-          className="self-start text-[0.875rem] tracking-[0.14em] text-text-dim no-underline transition-colors duration-200 hover:text-accent"
+          className="story-back self-start text-[0.875rem] tracking-[0.14em] text-text-dim no-underline transition-colors duration-200 hover:text-accent"
         >
           &larr; back
         </Link>
@@ -72,6 +72,21 @@ export default function Story() {
             </figcaption>
           </figure>
         </article>
+
+        <footer className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-8">
+          <Link
+            href="/"
+            className="story-back text-[0.875rem] tracking-[0.14em] text-text-dim no-underline transition-colors duration-200 hover:text-accent"
+          >
+            &larr; back to work
+          </Link>
+          <a
+            href="mailto:ntanner@fordham.edu"
+            className="contact-link text-[0.875rem] tracking-[0.14em] text-accent no-underline transition-colors duration-200 hover:text-text"
+          >
+            say hi
+          </a>
+        </footer>
       </main>
     </div>
   );

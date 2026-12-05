@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Figtree, Noto_Serif_SC } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -19,16 +19,26 @@ const notoSerifSC = Noto_Serif_SC({
   preload: false,
 });
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8f4f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f161b" },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://nikolastanner.com"),
   title: "Nikolas Tanner",
-  description: "Nikolas Tanner — Software Engineer",
+  description:
+    "Nikolas Tanner — incoming SWE at Google (YouTube), building consumer apps.",
   icons: {
     icon: "/newIcon.png",
+    apple: "/newIcon.png",
   },
   openGraph: {
     title: "Nikolas Tanner",
-    description: "Nikolas Tanner — Software Engineer",
+    description:
+      "Nikolas Tanner — incoming SWE at Google (YouTube), building consumer apps.",
     url: "https://nikolastanner.com",
     siteName: "Nikolas Tanner",
     type: "website",
@@ -40,6 +50,13 @@ export const metadata: Metadata = {
         alt: "nikolas tanner",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nikolas Tanner",
+    description:
+      "Nikolas Tanner — incoming SWE at Google (YouTube), building consumer apps.",
+    images: ["/banner.png"],
   },
 };
 

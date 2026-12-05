@@ -19,10 +19,10 @@ export function Name({
 }) {
   return (
     <h1
-      className={`group cursor-default font-light leading-[1.08] tracking-[-0.01em] text-text will-change-transform [backface-visibility:hidden] ${className}`}
+      className={`group cursor-default font-light leading-[1.08] tracking-[-0.01em] text-text ${className}`}
     >
       nik
-      <span className="inline-block max-w-[3em] overflow-hidden whitespace-nowrap align-bottom opacity-100 transition-[max-width,opacity] duration-[700ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:max-w-0 group-hover:opacity-0">
+      <span className="inline-block max-w-[3em] overflow-hidden whitespace-nowrap align-bottom opacity-100 transition-[max-width,opacity] duration-[360ms] ease-[var(--ease-out)] motion-reduce:transition-none group-hover:max-w-0 group-hover:opacity-0">
         olas
       </span>
       {stacked ? <br /> : " "}
@@ -77,7 +77,7 @@ export function Bio() {
 }
 
 const link =
-  "text-[0.9375rem] tracking-[0.14em] text-accent no-underline transition-colors duration-200 hover:text-text";
+  "contact-link text-[0.9375rem] tracking-[0.14em] text-accent no-underline transition-colors duration-200 hover:text-text";
 
 /* email (with copy), github, linkedin as short labels. */
 export function ContactLinks({ className = "flex flex-wrap items-center gap-x-5 gap-y-2" }: { className?: string }) {

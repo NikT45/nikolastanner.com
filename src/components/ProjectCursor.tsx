@@ -63,6 +63,10 @@ export default function ProjectCursor() {
   const tilts = useRef<Partial<Record<CursorKind, HTMLDivElement | null>>>({});
 
   useEffect(() => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      return;
+    }
+
     setMounted(true);
     /* globals.css hides the native cursor over the cards only while this
        is set, so a card is never left with no cursor at all. */
@@ -120,6 +124,7 @@ export default function ProjectCursor() {
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
+      const nextKind = kindAt(e.target instanceof Element ? e.target : null);
       const now = performance.now();
       if (seen && now > moved) {
         const v = (e.clientX - x) / (now - moved);
@@ -129,10 +134,10 @@ export default function ProjectCursor() {
       y = e.clientY;
       seen = true;
       moved = now;
-      if (root.current) {
+      if (root.current && (nextKind || current)) {
         root.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       }
-      show(kindAt(e.target instanceof Element ? e.target : null));
+      show(nextKind);
       if (current && !frame) {
         last = now;
         frame = requestAnimationFrame(tick);
@@ -203,12 +208,18 @@ export default function ProjectCursor() {
           }}
           className="absolute top-0 left-0"
           style={{
-            zoom: SIZE,
             transform: `${PLACE[k].offset}rotate(0deg)`,
             transformOrigin: PLACE[k].origin,
           }}
         >
-          <Visual kind={k} on={kind === k} pressed={pressed} />
+          <div
+            style={{
+              transform: `scale(${SIZE})`,
+              transformOrigin: k === "arrow" ? "0 0" : "50% 50%",
+            }}
+          >
+            <Visual kind={k} on={kind === k} pressed={pressed} />
+          </div>
         </div>
       ))}
     </div>,
@@ -289,17 +300,15 @@ function Visual({
     );
   }
 
-  return <span className={`block size-7 rounded-full ${state}`} style={GLASS} />;
+  return <span className={`block size-7 rounded-full ${state}`} style={on ? GLASS : GLASS_IDLE} />;
 }
 
 /* Frosted touch point: a light fill that fades downward over a faint grey
    tint, the page blurred behind it, a bright rim with a top highlight, and
    a soft shadow with a hairline so it still reads on a pale screen. */
-const GLASS: CSSProperties = {
+const GLASS_BASE: CSSProperties = {
   background:
     "linear-gradient(to bottom, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.16)), rgb(120 120 128 / 0.06)",
-  backdropFilter: "blur(2.5px)",
-  WebkitBackdropFilter: "blur(2.5px)",
   boxShadow: [
     "inset 0 0 0 1.25px rgb(255 255 255 / 0.7)",
     "inset 0 1px 1.5px rgb(255 255 255 / 0.8)",
@@ -307,3 +316,11 @@ const GLASS: CSSProperties = {
     "0 2px 8px rgb(15 14 13 / 0.2)",
   ].join(", "),
 };
+
+const GLASS: CSSProperties = {
+  ...GLASS_BASE,
+  backdropFilter: "blur(2.5px)",
+  WebkitBackdropFilter: "blur(2.5px)",
+};
+
+const GLASS_IDLE: CSSProperties = GLASS_BASE;

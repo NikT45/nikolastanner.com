@@ -15,7 +15,7 @@
   --color-bg-subtle: #ede5e0;
   --color-text: #060C10;
   --color-text-mid: #0D1921;
-  --color-text-dim: #83AEC5;
+  --color-text-dim: #4c748b;
   --color-accent: #195C84;
   --color-accent-deep: #195C84;
   /* rule = structural section boundary. underline = interactive text.
@@ -156,7 +156,7 @@
 @property --color-text-dim {
   syntax: "<color>";
   inherits: true;
-  initial-value: #83AEC5;
+  initial-value: #4c748b;
 }
 @property --color-accent {
   syntax: "<color>";
@@ -313,11 +313,6 @@
 
 html {
   scroll-behavior: smooth;
-  overscroll-behavior: none;
-}
-
-body {
-  overscroll-behavior: none;
 }
 
 ::selection {
@@ -375,4 +370,49 @@ body {
     text-box: trim-start cap alphabetic;
     margin-top: 1rem;
   }
+}
+
+/* Demo hover/focus spotlight and elevation */
+.demo-tile {
+  transition: opacity 240ms var(--ease-out);
+}
+
+.demo-tile:focus-visible {
+  outline: 2px solid var(--color-accent);
+}
+
+.demo-tile .demo-frame {
+  transition:
+    transform 260ms var(--ease-out),
+    box-shadow 260ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .demo-grid:has(.demo-tile:hover, .demo-tile:focus-visible)
+    .demo-tile:not(:hover):not(:focus-visible) {
+    opacity: 0.56;
+  }
+
+  .demo-tile:is(:hover, :focus-visible) .demo-frame {
+    transform: translateY(-2px) scale(1.012);
+    box-shadow: 0 14px 32px -12px rgba(6, 12, 16, 0.22);
+  }
+
+  :root[data-theme="dark"] .demo-tile:is(:hover, :focus-visible) .demo-frame {
+    box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-tile .demo-frame {
+    transition: box-shadow 200ms ease;
+    transform: none !important;
+  }
+}
+
+.contact-link:focus-visible,
+.story-back:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: 3px;
 }

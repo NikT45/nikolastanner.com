@@ -73,7 +73,7 @@ export default function SidebarLayout() {
         <BioColumn />
         <main className="pt-14 pb-40 lg:h-svh lg:pt-8">
           <WorkHeading />
-          <div className="grid grid-cols-1 content-start gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-[repeat(2,var(--col))] lg:gap-x-[var(--gx)] lg:gap-y-[var(--gy)]">
+          <div className="demo-grid grid grid-cols-1 content-start gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-[repeat(2,var(--col))] lg:gap-x-[var(--gx)] lg:gap-y-[var(--gy)]">
             {PROJECTS.map((p) => (
               <Demo key={p.name} project={p} />
             ))}
@@ -131,7 +131,7 @@ function Demo({ project: p }: { project: SplitProject }) {
       target="_blank"
       rel="noopener noreferrer"
       data-cursor={p.cursor}
-      className="group flex flex-col gap-3 rounded-[20px] no-underline outline-offset-8"
+      className="demo-tile group flex flex-col gap-3 rounded-[10px] no-underline outline-offset-6"
     >
       <DemoVideo project={p} />
       <ProjectCaption project={p} inLink clamp="lg" />

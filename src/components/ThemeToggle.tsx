@@ -1,7 +1,7 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Theme = "light" | "dark";
 
@@ -22,12 +22,16 @@ export default function ThemeToggle({
   className?: string;
 }) {
   const [theme, setTheme] = useState<Theme | null>(null);
+  const switchTimer = useRef<number | null>(null);
 
   useEffect(() => {
     setTheme(read());
     const mo = new MutationObserver(() => setTheme(read()));
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    return () => mo.disconnect();
+    return () => {
+      mo.disconnect();
+      if (switchTimer.current !== null) window.clearTimeout(switchTimer.current);
+    };
   }, []);
 
   const toggle = () => {
@@ -35,7 +39,13 @@ export default function ThemeToggle({
     const root = document.documentElement;
     /* see globals.css: suspends per-element colour fades for the switch */
     root.setAttribute("data-theme-switching", "");
-    window.setTimeout(() => root.removeAttribute("data-theme-switching"), 340);
+    if (switchTimer.current !== null) {
+      window.clearTimeout(switchTimer.current);
+    }
+    switchTimer.current = window.setTimeout(() => {
+      root.removeAttribute("data-theme-switching");
+      switchTimer.current = null;
+    }, 340);
     root.setAttribute("data-theme", next);
     try {
       localStorage.setItem("theme", next);
@@ -49,8 +59,10 @@ export default function ThemeToggle({
       onClick={toggle}
       aria-label={dark ? "switch to light mode" : "switch to dark mode"}
       title={dark ? "light mode" : "dark mode"}
-      className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-text-dim transition-colors duration-200 hover:text-accent focus-visible:text-accent focus-visible:outline-none ${
-        inline ? "" : "theme-toggle-fixed fixed top-5 right-5 z-40 sm:top-6 sm:right-6"
+      className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-text-dim transition-[color,transform,background-color] duration-150 ease-[var(--ease-out)] hover:text-accent active:scale-[0.92] focus-visible:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+        inline
+          ? ""
+          : "theme-toggle-fixed fixed top-5 right-5 z-40 border border-rule bg-bg/75 text-text-mid shadow-[0_2px_10px_-2px_rgba(6,12,16,0.12)] backdrop-blur-md sm:top-6 sm:right-6"
       } ${className}`}
     >
       {/* Render nothing until the theme is known so the icon never flips
