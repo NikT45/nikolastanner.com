@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Figtree, Noto_Serif_SC } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import BottomBlur from "@/components/BottomBlur";
 import ThemeToggle from "@/components/ThemeToggle";
 import "./globals.css";
 
@@ -63,7 +62,6 @@ export default function RootLayout({
       <body className="bg-bg text-text font-light min-h-screen">
         {children}
         <ThemeToggle />
-        <BottomBlur />
         <Analytics />
       </body>
     </html>
