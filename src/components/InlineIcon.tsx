@@ -2,7 +2,8 @@ import type { CSSProperties, ReactNode } from "react";
 
 export type Brand = "google" | "youtube" | "edge-gallery";
 
-/* Figtree's space, measured: the gap a plain " " leaves. Where a real " "
+/* The text face's space (measured in Figtree; Inter's is near enough):
+   the gap a plain " " leaves. Where a real " "
    already sits beside an icon (kept: it is where a line may break), a
    margin adds only the difference from it. */
 const WORD_SPACE = 0.25;
@@ -21,7 +22,11 @@ export function BrandWord({ brand, children }: { brand: Brand; children: ReactNo
       {" "}
       <span className="whitespace-nowrap">
         <Sticker brand={brand} style={{ marginLeft: beyondSpace(SPACE.left + OPTICAL[brand]) }} />
-        <span style={{ marginLeft: `${SPACE.right + OPTICAL[brand]}em` }}>{children}</span>
+        {/* The named things carry the emphasis: full-strength text against
+            the muted sentence around them, at the same weight. */}
+        <span className="text-text" style={{ marginLeft: `${SPACE.right + OPTICAL[brand]}em` }}>
+          {children}
+        </span>
       </span>
     </>
   );
@@ -49,17 +54,18 @@ export function BrandBadge({ brand, children }: { brand: Brand; children: ReactN
 }
 
 /* Every mark is centred on one line, MID above the baseline, whatever its
-   size: a mark of height h is set at vertical-align MID - h/2. Figtree's
-   capitals are 0.7em and its lowercase 0.5em, so their midlines are 0.35em
-   and 0.25em. The copy is all lowercase, so the capitals' midline (the
+   size: a mark of height h is set at vertical-align MID - h/2. Inter's
+   capitals are 0.727em and its lowercase 0.546em, so their midlines are
+   0.364em and 0.273em. The copy is all lowercase, so the capitals' midline (the
    usual icon convention) rode visibly high and the lowercase one sank the
    marks under the baseline; 0.3em, between them, lines up with the "@"
-   and reads as centred (compared side by side at 0.25, 0.29 and 0.35).
+   and reads as centred (tuned in Figtree at 0.3; raised to 0.32 for Inter's
+   taller x-height, the same point between the two midlines).
    Each mark is an inline-block whose only content is a block SVG, so its
    baseline is its bottom edge and vertical-align moves exactly that edge.
    SCALE sets the stickers' size against the text (tuned by eye: 1.4x the
    marks' cap-height drawing). */
-const MID = 0.3;
+const MID = 0.32;
 const SCALE = 1.4;
 const centred = (h: number) => ({
   height: `${(h * SCALE).toFixed(3)}em`,

@@ -92,7 +92,7 @@ function BioColumn() {
     <aside className="flex flex-col pt-16 sm:pt-24 lg:sticky lg:top-0 lg:h-svh lg:self-start lg:pt-8 lg:pb-[var(--foot)]">
       <Name className="text-[clamp(2.5rem,3.6vw,3.25rem)]" />
       <Tagline className="bio-tagline mt-4 text-[clamp(1.05rem,1.3vw,1.2rem)]" />
-      <div className="mt-10 flex max-w-[34ch] flex-col gap-4 text-[clamp(1rem,1.3vw,1.2rem)] leading-[1.75] text-text-mid lg:max-w-none">
+      <div className="mt-10 flex max-w-[34ch] flex-col gap-4 text-[clamp(1rem,1.3vw,1.2rem)] leading-[1.75] tracking-[-0.014em] text-text-mid lg:max-w-none">
         <Bio />
       </div>
       <ContactLinks className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 lg:mt-auto" />
@@ -107,8 +107,8 @@ function BioColumn() {
    (globals.css hides the fixed one here on desktop). */
 const WorkHeading = () => (
   <div className="relative" style={{ marginBottom: HEAD_GAP }}>
-    <h2 className="font-light text-[length:var(--hs)] leading-[1.08] text-text">
-      <span className="text-[clamp(1.5rem,1.9vw,1.75rem)] tracking-[-0.005em]">work</span>
+    <h2 className="font-normal text-[length:var(--hs)] leading-[1.08] text-text">
+      <span className="text-[clamp(1.5rem,1.9vw,1.75rem)] tracking-[-0.025em]">work</span>
     </h2>
     {/* The sky is deepest in this corner, so the switch steps up from the
         dim text colour to stay visible on it. The wrapper does the hiding:

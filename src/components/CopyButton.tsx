@@ -1,10 +1,20 @@
 "use client";
 
+import { Check, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { COPY_MOTION, drawMorph, ease, LAST, mix, RESTING } from "./copyMorph";
 
-/* Copy to clipboard; the icon morphs from the copy sheets into a tick and
-   back (copyMorph.ts has the shapes and the timing). */
+/* Copy to clipboard. The two icons sit on top of each other and cross:
+   the outgoing one shrinks, blurs and fades while the incoming one grows
+   in from the same spot, then after a pause they cross back. CSS
+   transitions, so a second click mid-swap just retargets from wherever
+   they are. */
+
+const HOLD_MS = 1600;
+
+const icon =
+  "absolute transition-[opacity,scale,filter] duration-200 ease-[var(--ease-out)] motion-reduce:transition-opacity motion-reduce:duration-100";
+const shown = "opacity-100 scale-100 blur-[0px]";
+const hidden = "opacity-0 scale-50 blur-[2px]";
 
 export default function CopyButton({
   text,
@@ -17,44 +27,11 @@ export default function CopyButton({
   className?: string;
 }) {
   const [copied, setCopied] = useState(false);
-  const back = useRef<SVGPathElement>(null);
-  const front = useRef<SVGRectElement>(null);
-  const progress = useRef(0);
-  const run = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const draw = (p: number) => {
-    progress.current = p;
-    drawMorph(back.current, front.current, p);
-  };
-
-  /* Tweens from wherever the icon is now, so a click mid-way picks up from
-     there; a partial trip takes the matching part of the full time. */
-  const play = (to: number, full: number) => {
-    const id = ++run.current;
-    const from = progress.current;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      draw(to);
-      return;
-    }
-    const ms = (full * Math.abs(to - from)) / LAST;
-    if (ms < 1) return;
-    const start = performance.now();
-    const frame = (now: number) => {
-      if (id !== run.current) return;
-      const k = Math.min(1, (now - start) / ms);
-      draw(mix(from, to, ease(k)));
-      if (k < 1) requestAnimationFrame(frame);
-    };
-    requestAnimationFrame(frame);
-  };
-
-  /* On unmount: stop any run in flight and the pending way back. */
   useEffect(() => {
-    const runs = run;
     const pending = timer;
     return () => {
-      runs.current++;
       if (pending.current) clearTimeout(pending.current);
     };
   }, []);
@@ -66,13 +43,8 @@ export default function CopyButton({
       return;
     }
     setCopied(true);
-    play(LAST, COPY_MOTION.inMs);
     if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => {
-      setCopied(false);
-      /* back out the same way, a little quicker */
-      play(0, COPY_MOTION.outMs);
-    }, COPY_MOTION.hold);
+    timer.current = setTimeout(() => setCopied(false), HOLD_MS);
   };
 
   return (
@@ -84,22 +56,8 @@ export default function CopyButton({
         title={copied ? "copied" : label}
         className={`relative inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-md transition-[color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.92] after:absolute after:-inset-2 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${className}`}
       >
-        <svg
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.75"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          {/* the copy icon as drawn before any click (and without JS); the
-              first click's draw() takes over these attributes */}
-          <rect ref={front} {...RESTING.front} />
-          <path ref={back} d={RESTING.back} />
-        </svg>
+        <Copy aria-hidden="true" size={14} strokeWidth={1.75} className={`${icon} ${copied ? hidden : shown}`} />
+        <Check aria-hidden="true" size={14} strokeWidth={2} className={`${icon} ${copied ? shown : hidden}`} />
       </button>
       <span role="status" aria-live="polite" className="sr-only">
         {copied ? "email copied to clipboard" : ""}

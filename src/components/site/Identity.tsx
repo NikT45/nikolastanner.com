@@ -19,7 +19,7 @@ export function Name({
 }) {
   return (
     <h1
-      className={`group cursor-default font-light leading-[1.08] tracking-[-0.01em] text-text ${className}`}
+      className={`group cursor-default font-normal leading-[1.08] tracking-[-0.03em] text-text ${className}`}
     >
       nik
       <span className="inline-block max-w-[3em] overflow-hidden whitespace-nowrap align-bottom opacity-100 transition-[max-width,opacity] duration-[360ms] ease-[var(--ease-out)] motion-reduce:transition-none group-hover:max-w-0 group-hover:opacity-0">
@@ -43,7 +43,7 @@ export function Hanzi({ className = "mt-1.5" }: { className?: string }) {
 
 export function Tagline({ className = "" }: { className?: string }) {
   return (
-    <p className={`font-light leading-[1.75] text-text ${className}`}>
+    <p className={`leading-[1.75] tracking-[-0.014em] text-text-mid ${className}`}>
       incoming swe @
       <BrandWord brand="google">google</BrandWord>{" "}
       on
@@ -77,7 +77,7 @@ export function Bio() {
 }
 
 const link =
-  "contact-link text-[0.9375rem] tracking-[0.14em] text-accent no-underline transition-colors duration-200 hover:text-text";
+  "contact-link text-[0.9375rem] tracking-[0.01em] text-accent no-underline transition-colors duration-200 hover:text-text";
 
 /* email (with copy), github, linkedin as short labels. */
 export function ContactLinks({ className = "flex flex-wrap items-center gap-x-5 gap-y-2" }: { className?: string }) {
