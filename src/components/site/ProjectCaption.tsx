@@ -1,7 +1,7 @@
 import type { SplitProject } from "@/components/ProjectsSplit";
 
 const nameLink =
-  "text-[1.125rem] tracking-[0.01em] text-text no-underline transition-colors duration-200 group-hover:text-accent hover:text-accent";
+  "text-[1.125rem] font-medium tracking-[-0.014em] text-text no-underline transition-colors duration-200 group-hover:text-accent hover:text-accent";
 
 /* The name: its own link, or plain text when the caller has made the
    whole tile one link (a link can't hold another). */
@@ -20,7 +20,7 @@ function NameLink({ project: p, inLink, className }: { project: SplitProject; in
 function SiteLink({ project: p, inLink }: { project: SplitProject; inLink: boolean }) {
   if (inLink) {
     return (
-      <span className="cap-link text-[0.875rem] tracking-[0.06em] whitespace-nowrap text-accent">{p.linkLabel}</span>
+      <span className="cap-link text-[0.875rem] whitespace-nowrap text-accent">{p.linkLabel}</span>
     );
   }
   return (
@@ -30,7 +30,7 @@ function SiteLink({ project: p, inLink }: { project: SplitProject; inLink: boole
       rel="noopener noreferrer"
       tabIndex={-1}
       aria-hidden="true"
-      className="cap-link text-[0.875rem] tracking-[0.06em] whitespace-nowrap text-accent no-underline"
+      className="cap-link text-[0.875rem] whitespace-nowrap text-accent no-underline"
     >
       {p.linkLabel}
     </a>
@@ -64,7 +64,7 @@ export default function ProjectCaption({
   if (variant === "runin") {
     return (
       <p
-        className={`text-[1rem] leading-[1.6] font-light tracking-[0.02em] text-text-mid ${
+        className={`text-[1rem] leading-[1.6] tracking-[-0.011em] text-text-mid ${
           clamp === "lg" ? "lg:line-clamp-2" : clamp ? "line-clamp-2" : ""
         } ${className}`}
       >
@@ -81,7 +81,7 @@ export default function ProjectCaption({
         <SiteLink project={p} inLink={inLink} />
       </div>
       <p
-        className={`text-[1rem] leading-[1.6] font-light tracking-[0.02em] text-text-mid ${
+        className={`text-[1rem] leading-[1.6] tracking-[-0.011em] text-text-mid ${
           clamp === "lg" ? "lg:line-clamp-2" : clamp ? "line-clamp-2" : ""
         }`}
       >

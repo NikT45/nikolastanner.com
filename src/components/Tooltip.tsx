@@ -76,7 +76,7 @@ export default function Tooltip({
         />
         <span
           className={`relative block overflow-hidden rounded-lg border border-rule bg-bg shadow-[0_10px_30px_-8px_rgba(26,15,30,0.2),0_2px_6px_-2px_rgba(26,15,30,0.08)] ${
-            bare ? "" : "px-4 py-3 text-[0.875rem] leading-[1.7] tracking-[0.02em] text-text-mid"
+            bare ? "" : "px-4 py-3 text-[0.875rem] leading-[1.7] tracking-[-0.006em] text-text-mid"
           }`}
         >
           {bgImage && (

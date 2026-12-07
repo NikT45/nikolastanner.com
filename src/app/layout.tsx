@@ -1,13 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Noto_Serif_SC } from "next/font/google";
+import { Inter, Noto_Serif_SC } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import ThemeToggle from "@/components/ThemeToggle";
 import "./globals.css";
 
-const figtree = Figtree({
+/* Variable Inter with the optical-size axis: display cuts tighten up at
+   the name's size, text cuts stay open at body size. */
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-figtree",
+  axes: ["opsz"],
+  variable: "--font-inter",
 });
 
 /* Only the Chinese name and idiom use this, so load the light weight only. */
@@ -66,7 +68,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${figtree.variable} ${notoSerifSC.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${notoSerifSC.variable}`} suppressHydrationWarning>
       <head>
         {/* Resolve the theme before first paint: a saved choice wins, then
             the OS preference. Runs inline so there is no flash. */}
@@ -76,7 +78,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="bg-bg text-text font-light min-h-screen">
+      <body className="bg-bg text-text antialiased min-h-screen">
         {children}
         <ThemeToggle />
         <Analytics />

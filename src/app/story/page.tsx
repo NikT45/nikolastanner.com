@@ -19,18 +19,18 @@ export default function Story() {
       <main className="relative z-10 flex w-full max-w-[640px] flex-col gap-10 pb-32 pt-16 sm:pt-24">
         <Link
           href="/"
-          className="story-back self-start text-[0.875rem] tracking-[0.14em] text-text-dim no-underline transition-colors duration-200 hover:text-accent"
+          className="story-back self-start text-[0.875rem] tracking-[0.01em] text-text-dim no-underline transition-colors duration-200 hover:text-accent"
         >
           &larr; back
         </Link>
 
         <header>
-          <h1 className="font-light text-[clamp(1.8rem,3.4vw,2.6rem)] leading-[1.12] tracking-[-0.01em] text-text">
+          <h1 className="font-medium text-[clamp(1.8rem,3.4vw,2.6rem)] leading-[1.12] tracking-[-0.03em] text-text">
             the best decision of my life
           </h1>
         </header>
 
-        <article className="flex flex-col gap-7 text-[clamp(1rem,1.3vw,1.2rem)] leading-[1.75] text-text-mid">
+        <article className="flex flex-col gap-7 text-[clamp(1rem,1.3vw,1.2rem)] leading-[1.75] tracking-[-0.014em] text-text-mid">
           <p>
             i thought computer science was too hard for me, and that i wasn&rsquo;t smart enough. people
             told me the same.
@@ -49,7 +49,7 @@ export default function Story() {
               height={845}
               className="mx-auto w-[min(100%,420px)] rounded-xl border border-rule"
             />
-            <figcaption className="text-center text-[0.8125rem] tracking-[0.06em] text-text-dim">
+            <figcaption className="text-center text-[0.8125rem] text-text-dim">
               the text i sent the family chat after.
             </figcaption>
           </figure>
@@ -67,7 +67,7 @@ export default function Story() {
               height={979}
               className="mx-auto w-[min(100%,360px)] drop-shadow-[0_12px_28px_rgba(26,15,30,0.25)]"
             />
-            <figcaption className="text-center text-[0.8125rem] tracking-[0.06em] text-text-dim">
+            <figcaption className="text-center text-[0.8125rem] text-text-dim">
               the badge. two years on a monitor.
             </figcaption>
           </figure>
@@ -76,13 +76,13 @@ export default function Story() {
         <footer className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-8">
           <Link
             href="/"
-            className="story-back text-[0.875rem] tracking-[0.14em] text-text-dim no-underline transition-colors duration-200 hover:text-accent"
+            className="story-back text-[0.875rem] tracking-[0.01em] text-text-dim no-underline transition-colors duration-200 hover:text-accent"
           >
             &larr; back to work
           </Link>
           <a
             href="mailto:ntanner@fordham.edu"
-            className="contact-link text-[0.875rem] tracking-[0.14em] text-accent no-underline transition-colors duration-200 hover:text-text"
+            className="contact-link text-[0.875rem] tracking-[0.01em] text-accent no-underline transition-colors duration-200 hover:text-text"
           >
             say hi
           </a>
