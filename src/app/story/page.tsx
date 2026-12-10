@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "the best decision of my life · nikolas tanner",
+  title: "why i switched · nikolas tanner",
   description: "how i ended up switching to computer science.",
 };
 
-/* Long-form version of the bio's "best decision" link. Same column and
+/* Long-form version of the bio's "business major" link. Same column and
    type as the home page, with the two artefacts from that summer. */
 export default function Story() {
   return (
@@ -26,20 +26,15 @@ export default function Story() {
 
         <header>
           <h1 className="font-medium text-[clamp(1.8rem,3.4vw,2.6rem)] leading-[1.12] tracking-[-0.03em] text-text">
-            the best decision of my life
+            why i switched
           </h1>
         </header>
 
         <article className="flex flex-col gap-7 text-[clamp(1rem,1.3vw,1.2rem)] leading-[1.75] tracking-[-0.014em] text-text-mid">
-          <p>
-            i thought computer science was too hard for me, and that i wasn&rsquo;t smart enough. people
-            told me the same.
-          </p>
-
-          <p>
-            visiting a friend interning at google was the final straw. the interns were good, but they
-            didn&rsquo;t feel like a different kind of person. i could see myself there.
-          </p>
+          <div className="flex flex-col gap-1">
+            <p>thought i wasn&rsquo;t smart enough for comp sci</p>
+            <p>hated being a business major</p>
+          </div>
 
           <figure className="flex flex-col gap-3">
             <img
@@ -54,10 +49,10 @@ export default function Story() {
             </figcaption>
           </figure>
 
-          <p>
-            that summer i switched to computer science and stuck the guest badge to my monitor. it stayed
-            there for two years. i never expected to end up joining full-time.
-          </p>
+          <div className="flex flex-col gap-1">
+            <p>visited a friend at google one summer</p>
+            <p>locked in</p>
+          </div>
 
           <figure className="flex flex-col gap-3">
             <img
@@ -68,7 +63,7 @@ export default function Story() {
               className="mx-auto w-[min(100%,360px)] drop-shadow-[0_12px_28px_rgba(26,15,30,0.25)]"
             />
             <figcaption className="text-center text-[0.8125rem] text-text-dim">
-              the badge. two years on a monitor.
+              kept this badge stuck to my monitor for two years
             </figcaption>
           </figure>
         </article>
@@ -80,12 +75,6 @@ export default function Story() {
           >
             &larr; back to work
           </Link>
-          <a
-            href="mailto:ntanner@fordham.edu"
-            className="contact-link text-[0.875rem] tracking-[0.01em] text-accent no-underline transition-colors duration-200 hover:text-text"
-          >
-            say hi
-          </a>
         </footer>
       </main>
     </div>

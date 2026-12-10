@@ -1,4 +1,5 @@
 import DemoVideo from "@/components/DemoVideo";
+import HangingBadge from "@/components/HangingBadgeLoader";
 import ProjectCursor from "@/components/ProjectCursor";
 import ThemeToggle from "@/components/ThemeToggle";
 import type { SplitProject } from "@/components/ProjectsSplit";
@@ -95,10 +96,24 @@ function BioColumn() {
       <div className="mt-10 flex max-w-[34ch] flex-col gap-4 text-[clamp(1rem,1.3vw,1.2rem)] leading-[1.75] tracking-[-0.014em] text-text-mid lg:max-w-none">
         <Bio />
       </div>
+      <BadgeSlot />
       <ContactLinks className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 lg:mt-auto" />
     </aside>
   );
 }
+
+/* The old guest badge, hanging in the empty stretch between the bio and
+   the contact links. The slot takes that stretch (so the links stay at the
+   column's foot) and the canvas overlays it, centred, as big as the slot
+   allows up to 440px: the pin sits at the canvas centre with room for a
+   full swing round it, and capping it to the slot keeps the canvas off
+   the bio and links on shorter screens, where it would eat their clicks.
+   Desktop only: the stacked phone layout has no empty stretch for it. */
+const BadgeSlot = () => (
+  <div className="relative hidden min-h-0 lg:block lg:flex-1">
+    <HangingBadge className="absolute top-1/2 left-[115px] aspect-square h-[min(100%,440px)] -translate-x-1/2 -translate-y-1/2" />
+  </div>
+);
 
 /* A section label, a step below the name: smaller, but on the name's
    baseline. The h2 keeps the name's size and line height as an empty
