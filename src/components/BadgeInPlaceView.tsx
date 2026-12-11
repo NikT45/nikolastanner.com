@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
+import TransitionLink from "./TransitionLink";
 import {
   BADGE_ASPECT,
   CREASE,
@@ -150,7 +151,7 @@ export default function BadgeInPlaceView({ start, onClose }: { start: Quad; onCl
     /* Measure the card's text ink once at width CW before placing all layers */
     const CW = 340;
     const GAP = 40;
-    const OVERLAP = 48;
+    const OVERLAP = 88;
     const cardFeather = { wobble: 10, blur: 8 };
     const halfLine = blobFeather.blur * 2;
     const fringe = blobSeen - halfLine;
@@ -486,7 +487,12 @@ export default function BadgeInPlaceView({ start, onClose }: { start: Quad; onCl
   if (!host) return null;
   const half = "absolute left-0 top-0 origin-top-left overflow-hidden will-change-transform";
   return createPortal(
-    <div ref={root} role="dialog" aria-label="the badge on my monitor" className="fixed inset-0 z-[60] opacity-0">
+    <div
+      ref={root}
+      role="dialog"
+      aria-label="the badge on my monitor"
+      className="vt-badge-overlay fixed inset-0 z-[60] opacity-0"
+    >
       <div ref={blob} className="absolute bg-bg opacity-0" />
       <div ref={photo} className="absolute opacity-0">
         <img
@@ -510,13 +516,14 @@ export default function BadgeInPlaceView({ start, onClose }: { start: Quad; onCl
           <p className="mt-2 text-[1.0625rem] leading-[1.5] tracking-[-0.011em] text-text">
             kept this badge stuck to my monitor for two years
           </p>
-          <a
+          <TransitionLink
             href="/story"
+            direction="forward"
             onClick={(e) => e.stopPropagation()}
             className="mt-4 inline-block text-[0.875rem] text-accent no-underline transition-colors duration-200 hover:text-text"
           >
             read the story &rarr;
-          </a>
+          </TransitionLink>
         </div>
       </div>
       <div ref={bottom} className={half}>

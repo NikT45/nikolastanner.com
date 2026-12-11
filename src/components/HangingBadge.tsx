@@ -49,6 +49,7 @@ function Badge({
   scale,
   hidden,
   onTap,
+  onReady,
 }: {
   /* on screen: keep frames coming. A ref, not a prop value, because the
      Canvas doesn't pass new props down while it has no size, which is
@@ -61,6 +62,8 @@ function Badge({
   hidden: boolean;
   /* a click without a drag: receives the badge's projected quad in viewport px */
   onTap: (quad: Quad) => void;
+  /* fires once after the first textured WebGL frame is presented */
+  onReady?: () => void;
 }) {
   const texture = useLoader(THREE.TextureLoader, "/guest-badge.webp");
   texture.colorSpace = THREE.SRGBColorSpace;
@@ -68,6 +71,7 @@ function Badge({
 
   const pivot = useRef<THREE.Group>(null);
   const card = useRef<THREE.Mesh>(null);
+  const notifiedReady = useRef(false);
   const { viewport, camera, gl, invalidate } = useThree();
   const idleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   /* While the photo view has it, the badge is hidden and nothing here
@@ -140,6 +144,12 @@ function Badge({
     if (pivot.current) {
       pivot.current.rotation.z = st.theta;
       pivot.current.rotation.y = st.twist;
+    }
+    if (!notifiedReady.current && onReady) {
+      notifiedReady.current = true;
+      /* Wait one rAF so the WebGL frame has been composited before the
+         static placeholder fades/unmounts underneath. */
+      requestAnimationFrame(() => onReady());
     }
     /* ask for the next frame: straight away while it moves, at the idle
        rate while it only sways, never once a reduced-motion badge rests */
@@ -281,9 +291,11 @@ function Badge({
 export default function HangingBadge({
   className,
   scale = 1,
+  onReady,
 }: {
   className?: string;
   scale?: number;
+  onReady?: () => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const onScreen = useRef(false);
@@ -375,6 +387,7 @@ export default function HangingBadge({
             scale={scale}
             hidden={view !== null}
             onTap={setView}
+            onReady={onReady}
           />
         </Suspense>
       </Canvas>

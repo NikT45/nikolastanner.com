@@ -38,13 +38,14 @@ const CAP = "94.2px";
 export default function SidebarLayout() {
   return (
     <div className="sidebar-page relative isolate min-h-screen overflow-x-clip lg:h-svh lg:min-h-0 lg:overflow-hidden">
-      <Sky />
-      <div
-        /* The bio column and the demo grid are sized from the viewport and
-           centred together as one block, so the gap between them is always
-           --sgap and any spare width becomes equal margins outside, never
-           a hole in the middle. */
-        className="relative z-10 mx-auto grid max-w-[1600px] px-6 lg:grid-cols-[var(--side)_auto] lg:justify-center lg:gap-x-[var(--sgap)] lg:px-8"
+      <Sky className="vt-sky absolute inset-x-0 top-0 z-0 h-[37.5vw] max-h-[540px]" />
+      <div className="vt-content relative z-10 w-full">
+        <div
+          /* The bio column and the demo grid are sized from the viewport and
+             centred together as one block, so the gap between them is always
+             --sgap and any spare width becomes equal margins outside, never
+             a hole in the middle. */
+          className="mx-auto grid max-w-[1600px] px-6 lg:grid-cols-[var(--side)_auto] lg:justify-center lg:gap-x-[var(--sgap)] lg:px-8"
         style={
           {
             "--side": "clamp(300px, 28vw, 400px)",
@@ -80,6 +81,7 @@ export default function SidebarLayout() {
             ))}
           </div>
         </main>
+        </div>
       </div>
       <ProjectCursor />
     </div>

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Serif_SC } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import RouteTransitionListener from "@/components/RouteTransitionListener";
 import ThemeToggle from "@/components/ThemeToggle";
 import "./globals.css";
 
@@ -79,6 +80,7 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-bg text-text antialiased min-h-screen">
+        <RouteTransitionListener />
         {children}
         <ThemeToggle />
         <Analytics />

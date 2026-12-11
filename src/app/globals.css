@@ -446,3 +446,163 @@ html {
   outline-offset: 4px;
   border-radius: 3px;
 }
+
+/* Route transitions (/ <-> /story): pin the shared sky band and page
+   background while the content layer glides and crossfades in the
+   direction of travel. */
+.vt-sky {
+  view-transition-name: page-sky;
+}
+
+.vt-content {
+  view-transition-name: page-content;
+}
+
+.vt-badge-overlay {
+  view-transition-name: badge-overlay;
+}
+
+/* When leaving a scrolled page (e.g. "back to work" at the bottom of /story),
+   animate the viewport-locked root snapshot instead of page-content so the
+   outgoing page glides from its exact scroll position without snapping to y=0. */
+:root[data-vt-scrolled="true"] .vt-sky,
+:root[data-vt-scrolled="true"] .vt-content,
+:root[data-vt-scrolled="true"] .vt-badge-overlay {
+  view-transition-name: none;
+}
+
+::view-transition {
+  background: var(--color-bg);
+}
+
+::view-transition-group(root),
+::view-transition-group(page-sky),
+::view-transition-group(page-content),
+::view-transition-group(badge-overlay) {
+  animation: none;
+}
+
+::view-transition-group(page-sky) {
+  z-index: 1;
+}
+
+::view-transition-group(page-content) {
+  z-index: 2;
+}
+
+::view-transition-group(badge-overlay) {
+  z-index: 3;
+}
+
+::view-transition-old(root),
+::view-transition-old(page-sky) {
+  display: none;
+}
+
+::view-transition-new(root),
+::view-transition-new(page-sky) {
+  animation: none;
+}
+
+:root[data-vt-scrolled="true"]::view-transition-old(root) {
+  display: block;
+  animation: vt-out-forward 180ms var(--ease-out) both;
+}
+
+:root[data-vt-scrolled="true"]::view-transition-new(root) {
+  animation: vt-in-forward 280ms var(--ease-out) both;
+}
+
+:root[data-vt-scrolled="true"][data-nav-dir="back"]::view-transition-old(root) {
+  animation: vt-out-back 180ms var(--ease-out) both;
+}
+
+:root[data-vt-scrolled="true"][data-nav-dir="back"]::view-transition-new(root) {
+  animation: vt-in-back 280ms var(--ease-out) both;
+}
+
+/* Keep old/new content snapshots at their natural 1:1 height so moving
+   between a single-screen home view and a scrollable story never stretches. */
+::view-transition-old(page-content),
+::view-transition-new(page-content) {
+  height: auto;
+  width: 100%;
+  object-fit: none;
+  object-position: top center;
+}
+
+@keyframes vt-out-forward {
+  to {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+}
+
+@keyframes vt-in-forward {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+
+@keyframes vt-out-back {
+  to {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+
+@keyframes vt-in-back {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+::view-transition-old(page-content),
+::view-transition-old(badge-overlay) {
+  animation: vt-out-forward 180ms var(--ease-out) both;
+}
+
+::view-transition-new(page-content) {
+  animation: vt-in-forward 280ms var(--ease-out) both;
+}
+
+:root[data-nav-dir="back"]::view-transition-old(page-content),
+:root[data-nav-dir="back"]::view-transition-old(badge-overlay) {
+  animation: vt-out-back 180ms var(--ease-out) both;
+}
+
+:root[data-nav-dir="back"]::view-transition-new(page-content) {
+  animation: vt-in-back 280ms var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(page-content),
+  ::view-transition-old(badge-overlay),
+  :root[data-nav-dir="back"]::view-transition-old(page-content),
+  :root[data-nav-dir="back"]::view-transition-old(badge-overlay),
+  :root[data-vt-scrolled="true"]::view-transition-old(root),
+  :root[data-vt-scrolled="true"][data-nav-dir="back"]::view-transition-old(root) {
+    animation: vt-fade-out 140ms ease-out both;
+  }
+
+  ::view-transition-new(page-content),
+  :root[data-nav-dir="back"]::view-transition-new(page-content),
+  :root[data-vt-scrolled="true"]::view-transition-new(root),
+  :root[data-vt-scrolled="true"][data-nav-dir="back"]::view-transition-new(root) {
+    animation: vt-fade-in 180ms ease-out both;
+  }
+}

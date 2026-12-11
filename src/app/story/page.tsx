@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import TransitionLink from "@/components/TransitionLink";
 
 export const metadata: Metadata = {
   title: "why i switched · nikolas tanner",
@@ -10,19 +10,21 @@ export const metadata: Metadata = {
    type as the home page, with the two artefacts from that summer. */
 export default function Story() {
   return (
-    <div className="relative isolate flex min-h-screen flex-col items-center overflow-x-clip px-6">
+    <div className="relative isolate flex min-h-screen flex-col items-center overflow-x-clip">
       <div
         aria-hidden="true"
-        className="sky pointer-events-none absolute inset-x-0 top-0 z-0 h-[37.5vw] max-h-[540px]"
+        className="sky vt-sky pointer-events-none absolute inset-x-0 top-0 z-0 h-[37.5vw] max-h-[540px]"
       />
 
-      <main className="relative z-10 flex w-full max-w-[640px] flex-col gap-10 pb-32 pt-16 sm:pt-24">
-        <Link
-          href="/"
-          className="story-back self-start text-[0.875rem] tracking-[0.01em] text-text-dim no-underline transition-colors duration-200 hover:text-accent"
-        >
-          &larr; back
-        </Link>
+      <div className="vt-content relative z-10 flex w-full justify-center px-6">
+        <main className="flex w-full max-w-[640px] flex-col gap-10 pb-32 pt-16 sm:pt-24">
+          <TransitionLink
+            href="/"
+            direction="back"
+            className="story-back self-start text-[0.875rem] tracking-[0.01em] text-text-dim no-underline transition-colors duration-200 hover:text-accent"
+          >
+            &larr; back
+          </TransitionLink>
 
         <header>
           <h1 className="font-medium text-[clamp(1.8rem,3.4vw,2.6rem)] leading-[1.12] tracking-[-0.03em] text-text">
@@ -62,22 +64,22 @@ export default function Story() {
               height={979}
               className="mx-auto w-[min(100%,360px)] drop-shadow-[0_12px_28px_rgba(26,15,30,0.25)]"
             />
-            <figcaption className="text-center text-[0.8125rem] text-text-dim">
-              <span aria-hidden="true" className="mr-1.5 text-text-dim/70">&gt;</span>
-              kept this badge stuck to my monitor for two years
-            </figcaption>
           </figure>
+
+          <Line>kept this badge stuck to my monitor for two years</Line>
         </article>
 
-        <footer className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-8">
-          <Link
-            href="/"
-            className="story-back text-[0.875rem] tracking-[0.01em] text-text-dim no-underline transition-colors duration-200 hover:text-accent"
-          >
-            &larr; back to work
-          </Link>
-        </footer>
-      </main>
+          <footer className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-8">
+            <TransitionLink
+              href="/"
+              direction="back"
+              className="story-back text-[0.875rem] tracking-[0.01em] text-text-dim no-underline transition-colors duration-200 hover:text-accent"
+            >
+              &larr; back to work
+            </TransitionLink>
+          </footer>
+        </main>
+      </div>
     </div>
   );
 }
