@@ -2,13 +2,15 @@
 
 import {
   Canvas,
+  invalidate as invalidateAll,
   useFrame,
   useLoader,
   useThree,
   type ThreeEvent,
 } from "@react-three/fiber";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
-import BadgePhotoView, { type Quad } from "./BadgePhotoView";
+import BadgeInPlaceView from "./BadgeInPlaceView";
+import type { Quad } from "./badgeGeometry";
 import * as THREE from "three";
 
 /* The real badge that lived on my monitor, pinned through its slot as a
@@ -21,14 +23,37 @@ const BADGE_W = 1.75;
 const BADGE_H = BADGE_W * IMAGE_ASPECT;
 const SLOT_FROM_TOP = 0.13 * BADGE_H; // the slot in the artwork sits ~13% down
 const MAX_SWING = 1.25; // radians either side
+/* Rendering is on demand: every frame while the badge is moving, but only
+   this often while it just idles in its faint sway (slow enough that the
+   lower rate doesn't show), and not at all once a reduced-motion badge
+   has settled. Matches the physics step's 1/30 s cap. */
+const IDLE_FPS = 30;
+
+/* Preload and decode the reveal photos once on first badge hover so the
+   click transition never stalls waiting on network or image decode. */
+let revealPreloaded = false;
+function preloadRevealImages() {
+  if (revealPreloaded || typeof Image === "undefined") return;
+  revealPreloaded = true;
+  for (const src of ["/badge-stuck-blank.webp", "/badge-stuck.webp"]) {
+    const img = new Image();
+    img.src = src;
+    img.decode().catch(() => {});
+  }
+}
 
 function Badge({
+  onScreen,
   reduced,
   shadowOpacity,
   scale,
   hidden,
   onTap,
 }: {
+  /* on screen: keep frames coming. A ref, not a prop value, because the
+     Canvas doesn't pass new props down while it has no size, which is
+     exactly when this needs to turn off (the slot hidden below lg). */
+  onScreen: React.RefObject<boolean>;
   reduced: boolean;
   shadowOpacity: number;
   scale: number;
@@ -43,7 +68,21 @@ function Badge({
 
   const pivot = useRef<THREE.Group>(null);
   const card = useRef<THREE.Mesh>(null);
-  const { viewport, camera, gl } = useThree();
+  const { viewport, camera, gl, invalidate } = useThree();
+  const idleTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /* While the photo view has it, the badge is hidden and nothing here
+     moves, so it stops asking for frames and leaves the GPU to the
+     animation. */
+  const live = !hidden;
+  /* kick the first frame whenever it comes on screen (or back from the
+     photo view); drop a pending idle frame when it goes off or unmounts */
+  useEffect(() => {
+    if (live) invalidate();
+    return () => {
+      if (idleTimer.current) clearTimeout(idleTimer.current);
+      idleTimer.current = null;
+    };
+  }, [live, invalidate]);
   /* pin at the canvas centre so a full loop over the top still fits */
   const anchorY = 0;
   /* the pin goes through the slot, so the pivot-to-centre arm is short */
@@ -102,6 +141,17 @@ function Badge({
       pivot.current.rotation.z = st.theta;
       pivot.current.rotation.y = st.twist;
     }
+    /* ask for the next frame: straight away while it moves, at the idle
+       rate while it only sways, never once a reduced-motion badge rests */
+    if (!live || !onScreen.current) return;
+    const moving =
+      st.dragging || Math.abs(st.omega) > 0.02 || Math.abs(st.twistV) > 0.02 || Math.abs(st.twist) > 0.01;
+    if (moving) invalidate();
+    else if (!reduced && !idleTimer.current)
+      idleTimer.current = setTimeout(() => {
+        idleTimer.current = null;
+        invalidate();
+      }, 1000 / IDLE_FPS);
   });
 
   /* The canvas is a large square over the page, so it must stay scrollable
@@ -139,6 +189,7 @@ function Badge({
     st.downY = e.clientY;
     st.downT = st.lastTime;
     document.body.style.cursor = "grabbing";
+    invalidate();
   };
   const onMove = (e: ThreeEvent<PointerEvent>) => {
     const st = s.current;
@@ -200,6 +251,7 @@ function Badge({
             onPointerUp={onUp}
             onPointerCancel={onUp}
             onPointerOver={() => {
+              preloadRevealImages();
               if (!s.current.dragging) document.body.style.cursor = "grab";
             }}
             onPointerOut={() => {
@@ -234,7 +286,7 @@ export default function HangingBadge({
   scale?: number;
 }) {
   const host = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const onScreen = useRef(false);
   const [reduced, setReduced] = useState(false);
   const [dark, setDark] = useState(false);
   const [view, setView] = useState<Quad | null>(null);
@@ -251,13 +303,33 @@ export default function HangingBadge({
     mo.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
     const el = host.current;
     if (!el) return;
+    /* On screen means in the viewport AND laid out: when the slot goes
+       display:none below lg, Chrome doesn't send the observer a
+       not-intersecting entry, so the size watch is what catches it. */
+    let inView = false;
+    let sized = false;
+    const sync = () => {
+      const was = onScreen.current;
+      onScreen.current = inView && sized;
+      /* the loop stops itself once off screen; restart it on return */
+      if (onScreen.current && !was) invalidateAll();
+    };
     const io = new IntersectionObserver(
-      ([entry]) => setVisible(entry.isIntersecting),
+      (entries) => {
+        inView = entries[entries.length - 1].isIntersecting;
+        sync();
+      },
       { threshold: 0 },
     );
+    const ro = new ResizeObserver(([entry]) => {
+      sized = entry.contentRect.width > 0 && entry.contentRect.height > 0;
+      sync();
+    });
     io.observe(el);
+    ro.observe(el);
     return () => {
       io.disconnect();
+      ro.disconnect();
       mo.disconnect();
     };
   }, []);
@@ -272,7 +344,7 @@ export default function HangingBadge({
       <Canvas
         shadows="variance"
         dpr={[1, 2]}
-        frameloop={visible ? "always" : "never"}
+        frameloop="demand"
         camera={{ position: [0, 0, 8.6], fov: 32 }}
         gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
         /* pan-y keeps page scrolling alive over the empty parts of the
@@ -284,9 +356,9 @@ export default function HangingBadge({
           position={[1.2, 2.6, 5.5]}
           intensity={1.1}
           castShadow
-          shadow-mapSize={[1024, 1024]}
-          shadow-radius={18}
-          shadow-blurSamples={24}
+          shadow-mapSize={[512, 512]}
+          shadow-radius={9}
+          shadow-blurSamples={12}
           shadow-bias={-0.0008}
           shadow-camera-near={0.5}
           shadow-camera-far={12}
@@ -297,6 +369,7 @@ export default function HangingBadge({
         />
         <Suspense fallback={null}>
           <Badge
+            onScreen={onScreen}
             reduced={reduced}
             shadowOpacity={dark ? 0.42 : 0.18}
             scale={scale}
@@ -305,7 +378,7 @@ export default function HangingBadge({
           />
         </Suspense>
       </Canvas>
-      {view && <BadgePhotoView start={view} onClose={closeView} />}
+      {view && <BadgeInPlaceView start={view} onClose={closeView} />}
     </div>
   );
 }

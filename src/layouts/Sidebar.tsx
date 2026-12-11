@@ -93,7 +93,7 @@ function BioColumn() {
     <aside className="flex flex-col pt-16 sm:pt-24 lg:sticky lg:top-0 lg:h-svh lg:self-start lg:pt-8 lg:pb-[var(--foot)]">
       <Name className="text-[clamp(2.5rem,3.6vw,3.25rem)]" />
       <Tagline className="bio-tagline mt-4 text-[clamp(1.05rem,1.3vw,1.2rem)]" />
-      <div className="mt-10 flex max-w-[34ch] flex-col gap-4 text-[clamp(1rem,1.3vw,1.2rem)] leading-[1.75] tracking-[-0.014em] text-text-mid lg:max-w-none">
+      <div data-badge-ceiling className="mt-10 flex max-w-[34ch] flex-col gap-4 text-[clamp(1rem,1.3vw,1.2rem)] leading-[1.75] tracking-[-0.014em] text-text-mid lg:max-w-none">
         <Bio />
       </div>
       <BadgeSlot />

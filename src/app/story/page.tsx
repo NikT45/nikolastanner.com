@@ -32,8 +32,8 @@ export default function Story() {
 
         <article className="flex flex-col gap-7 text-[clamp(1rem,1.3vw,1.2rem)] leading-[1.75] tracking-[-0.014em] text-text-mid">
           <div className="flex flex-col gap-1">
-            <p>thought i wasn&rsquo;t smart enough for comp sci</p>
-            <p>hated being a business major</p>
+            <Line>thought i wasn&rsquo;t smart enough for comp sci</Line>
+            <Line>hated being a business major</Line>
           </div>
 
           <figure className="flex flex-col gap-3">
@@ -50,8 +50,8 @@ export default function Story() {
           </figure>
 
           <div className="flex flex-col gap-1">
-            <p>visited a friend at google one summer</p>
-            <p>locked in</p>
+            <Line>visited a friend at google one summer</Line>
+            <Line>locked in</Line>
           </div>
 
           <figure className="flex flex-col gap-3">
@@ -63,6 +63,7 @@ export default function Story() {
               className="mx-auto w-[min(100%,360px)] drop-shadow-[0_12px_28px_rgba(26,15,30,0.25)]"
             />
             <figcaption className="text-center text-[0.8125rem] text-text-dim">
+              <span aria-hidden="true" className="mr-1.5 text-text-dim/70">&gt;</span>
               kept this badge stuck to my monitor for two years
             </figcaption>
           </figure>
@@ -78,5 +79,19 @@ export default function Story() {
         </footer>
       </main>
     </div>
+  );
+}
+
+/* One line of the story, greentext style: a quiet ">" hung in the margin
+   so the words line up with each other. Decorative, so screen readers
+   skip it. */
+function Line({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="flex gap-2.5">
+      <span aria-hidden="true" className="text-text-dim/70 select-none">
+        &gt;
+      </span>
+      <span>{children}</span>
+    </p>
   );
 }
